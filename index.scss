@@ -1415,3 +1415,187 @@ button:active {
 
   }
 }
+
+// ============================================================
+// EQUIPMENT CLOTHING SCSS v4
+// FIX: border/background slot equipment sama kayak inventory biasa
+// ============================================================
+
+$eqSlot: calc(68 * $pxToVh);
+$eqGap:  calc(7  * $pxToVh);
+
+// ---- Wrapper utama ----
+#eq-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $eqGap;
+  padding: calc(14 * $pxToVh) calc(8 * $pxToVh);
+  position: relative;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 5%; right: 5%;
+    height: calc(1 * $pxToVh);
+    background: linear-gradient(90deg, transparent, rgba(255,219,148,0.5), transparent);
+  }
+  &::before { top: 0; }
+  &::after  { bottom: 0; }
+}
+
+.eq-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.eq-col {
+  display: flex;
+  flex-direction: column;
+  gap: $eqGap;
+}
+
+.eq-col-left  { align-items: flex-end;   }
+.eq-col-right { align-items: flex-start; }
+
+.eq-slot-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(5 * $pxToVh);
+
+  .inventory-slot {
+    width:  $eqSlot !important;
+    height: $eqSlot !important;
+    flex-shrink: 0;
+  }
+}
+
+.eq-slot-left  { flex-direction: row-reverse; }
+.eq-slot-right { flex-direction: row; }
+
+// ============================================================
+// FIX UTAMA: .item-frame di slot playerEquipment
+// Masalah: z-index -1 bikin keliatan transparan karena
+// background parent tidak ada. Kita force z-index jadi 0
+// dan pastikan itemSlot.png tetap tampil
+// ============================================================
+.inventory-slot.playerEquipment {
+  // Pastikan slot punya background supaya frame kelihatan
+  background-color: rgba(0, 0, 0, 0.35);
+
+  .item-frame {
+    z-index: 0;  // was -1, sekarang 0 supaya kelihatan
+    background-image: url(./img/itemSlot.png);
+    background-size: 100%;
+
+    &.hasItem {
+      background-image: url(./img/itemSlot2.png);
+    }
+  }
+
+  &:hover .item-frame.hasItem {
+    background-image: url(./img/itemSlot3.png);
+  }
+}
+
+// ---- Override icon frame per slot (tetap pakai itemSlot.png sebagai base) ----
+// Props kiri
+.slot-11 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/hat.png);       }
+.slot-12 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/glasses.png);   }
+.slot-13 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/ear.png);       }
+.slot-14 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/watch.png);     }
+.slot-15 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/bracelet.png);  }
+
+// Clothes kanan atas
+.slot-1  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/mask.png);       }
+.slot-2  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/armor.png);      }
+.slot-3  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/pants.png);      }
+.slot-4  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/bag.png);        }
+.slot-5  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/shoe.png);       }
+
+// Clothes bawah
+.slot-6  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/accessory.png);  }
+.slot-7  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/undershirt.png); }
+.slot-8  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/armor.png);      }
+.slot-9  .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/decal.png);      }
+.slot-10 .inventory-slot.playerEquipment .item-frame:not(.hasItem) { background-image: url(./img/top.png);        }
+
+// ---- Label ----
+.eq-label {
+  font-family: 'EB Garamond', serif;
+  font-size: calc(10 * $pxToVh);
+  font-weight: 600;
+  color: rgba(255, 227, 173, 0.6);
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-shadow: 0 calc(2 * $pxToVh) calc(6 * $pxToVh) rgba(0,0,0,0.95);
+  pointer-events: none;
+  min-width: calc(70 * $pxToVh);
+}
+
+.eq-label-right { text-align: right; }
+.eq-label-left  { text-align: left;  }
+
+// ---- Player model ----
+.eq-model {
+  width: calc(150 * $pxToVh);
+  height: calc(5 * $eqSlot + 4 * $eqGap);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(8 * $pxToVh);
+  flex-shrink: 0;
+}
+
+#player-equipment-image {
+  width: calc(130 * $pxToVh);
+  height: 100%;
+  background-image: url(./img/player.png);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
+}
+
+// ---- Divider ----
+.eq-divider {
+  width: 75%;
+  height: calc(1 * $pxToVh);
+  background: linear-gradient(90deg, transparent, rgba(255,219,148,0.4), transparent);
+}
+
+// ---- Bottom row ----
+.eq-bottom {
+  display: flex;
+  flex-direction: row;
+  gap: $eqGap;
+  align-items: flex-start;
+}
+
+.eq-slot-wrap-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(3 * $pxToVh);
+
+  .inventory-slot {
+    width:  $eqSlot !important;
+    height: $eqSlot !important;
+  }
+}
+
+.eq-label-bottom {
+  font-family: 'EB Garamond', serif;
+  font-size: calc(9 * $pxToVh);
+  font-weight: 600;
+  color: rgba(255, 227, 173, 0.55);
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-shadow: 0 calc(2 * $pxToVh) calc(5 * $pxToVh) rgba(0,0,0,0.95);
+  pointer-events: none;
+  text-align: center;
+}
